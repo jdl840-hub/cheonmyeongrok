@@ -324,6 +324,13 @@ table.rt td{padding:10px;border-bottom:1px solid #F0E7D5;color:var(--ink-2);line
 table.rt tr:last-child td{border-bottom:0}
 table.rt td:first-child{font-weight:600;color:var(--ink-1);white-space:nowrap}
 .cell-sub{display:block;font-size:10.5px;color:var(--ink-4);font-weight:400;margin-top:3px;white-space:nowrap}
+.paid-years .cell-sub{white-space:normal;line-height:1.45}
+@media (max-width:380px){
+  table.rt{font-size:13px}
+  table.rt th{font-size:9.5px;padding:8px 5px}
+  table.rt td{padding:9px 6px}
+  .cell-sub{font-size:9.5px}
+}
 .mini-warn{color:#A0453A;font-weight:600}
 .tbl-note{margin-top:7px;font-size:11.5px;color:var(--ink-4);line-height:1.6}
 .badge{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.02em;border-radius:20px;padding:3px 8px;white-space:nowrap}
@@ -741,6 +748,23 @@ table.rt td:first-child{font-weight:600;color:var(--ink-1);white-space:nowrap}
 .pb-q{font-size:12.5px;color:var(--on-3);line-height:1.5}
 .picked-note{margin-top:9px;font-size:12px;color:var(--on-4);line-height:1.55}
 
+/* ── v11 · ?theme= 링크로 들어온 주제 강조 ─────────────────── */
+.entry-note{margin:14px 18px 0;display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border-radius:14px;
+  border:1px solid rgba(235,211,162,.55);
+  background:linear-gradient(145deg,rgba(245,218,155,.22),rgba(212,175,106,.10));
+  box-shadow:0 10px 24px rgba(0,0,0,.26)}
+.entry-note[hidden]{display:none}
+.entry-note .en-ico{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;
+  background:radial-gradient(circle at 34% 28%,rgba(245,218,155,.34),rgba(212,175,106,.10));
+  border:1px solid rgba(235,211,162,.5)}
+.entry-note .en-tx{flex:1;min-width:0}
+.entry-note b{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--gold-l);font-weight:600}
+.entry-note em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;line-height:1.5;color:var(--on-3)}
+.entry-note.pulse{animation:enPulse 2.2s ease-out .15s 2}
+@keyframes enPulse{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.26)}42%{box-shadow:0 10px 24px rgba(0,0,0,.26),0 0 0 3px rgba(235,211,162,.22),0 0 26px 4px rgba(235,211,162,.20)}}
+.tcard.sel{border-color:rgba(235,211,162,.9);box-shadow:0 0 0 2px rgba(235,211,162,.30),0 18px 36px rgba(0,0,0,.45)}
+.tcard.sel .tc-free{background:linear-gradient(180deg,#FFF6DC,#F5DA9B 46%,#D9B468 100%);color:#241A05;border-color:transparent}
+
 .partner-cta{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:13px 14px;
   border:1px solid rgba(212,175,106,.28);border-radius:14px;background:linear-gradient(145deg,#1A1E28,#12141B)}
 .partner-cta[hidden]{display:none}
@@ -840,6 +864,21 @@ table.rt td:first-child{font-weight:600;color:var(--ink-1);white-space:nowrap}
 .free-hint p{font-size:14.5px;line-height:1.72;color:var(--ink-2)}
 .free-hint b{color:#6F5418;font-weight:600}
 .free-fine{margin-top:12px;font-size:11.5px;line-height:1.55;color:var(--ink-4);text-align:center}
+
+/* ── v11 · 결과 요약 공유 버튼 ───────────────────────────── */
+.share-box{margin:20px 16px 0}
+.share-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;appearance:none;
+  padding:16px;border-radius:16px;border:1px solid #D9C08A;
+  background:linear-gradient(160deg,#FFFCF4,#F7EBCF 62%,#F1DFB8);
+  box-shadow:0 12px 26px rgba(94,78,44,.12);transition:transform .14s ease}
+.share-btn:active{transform:translateY(1px)}
+.share-btn .sb-tx{flex:1;min-width:0}
+.share-btn .sb-tx b{display:block;font-family:var(--serif);font-size:16px;line-height:1.42;color:#4A3410;font-weight:700;letter-spacing:-.01em}
+.share-btn .sb-tx em{display:block;margin-top:4px;font-style:normal;font-size:11.5px;line-height:1.5;color:#7A6642}
+.share-btn .sb-go{flex:0 0 auto;font-size:20px;color:#8A6C2C;line-height:1}
+.share-btn.done{background:linear-gradient(160deg,#F8FBEF,#E9F2DC);border-color:#BBD3A4}
+.share-btn.done .sb-tx b{color:#3C5730}
+.share-fine{margin-top:8px;font-size:11px;line-height:1.55;color:var(--ink-4);text-align:center}
 
 /* ── STEP 3 · 가격 존 (한지 위 고대비) ─────────────────── */
 .pay-zone{margin:22px 16px 0;padding:20px 16px 16px;border-radius:18px;
@@ -1807,6 +1846,7 @@ table.rt td:first-child{font-weight:600;color:var(--ink-1);white-space:nowrap}
       <span class="ttl">STEP 2 · 사주 정보</span>
       <span style="width:64px"></span>
     </div>
+    <div class="entry-note" id="entry-note" hidden></div>
     <div class="picked-wrap">
       <div class="picked-badge" id="picked-badge"></div>
       <p class="picked-note" id="picked-note">이름과 생년월일, 태어난 시간 세 가지만 있으면 돼요.</p>
@@ -4353,7 +4393,9 @@ const C8DATA = (() => {
       const st = ((yy - 4) % 10 + 10) % 10, br = ((yy - 4) % 12 + 12) % 12;
       const v = pillarScore(s, st, br, y);
       out.push({ year: yy, stem: st, branch: br, han: E.STEMS[st] + E.BRANCHES[br],
-        ko: stemKo(st) + branchKo(br), stemGod: E.tenGod(s.dayStem, st),
+        ko: stemKo(st) + branchKo(br),
+        elPair: EL[E.STEM_EL[st]] + '·' + EL[E.BRANCH_EL[br]],
+        stemGod: E.tenGod(s.dayStem, st),
         branchGod: E.tenGod(s.dayStem, E.BRANCH_MAIN[br]),
         group: groupOf(s.dayStem, st), bgGroup: groupOf(s.dayStem, E.BRANCH_MAIN[br]),
         rel: E.relationName(br, s.pillars.day.branch), score: v, badge: badgeOf(v) });
@@ -4410,10 +4452,11 @@ const C8DATA = (() => {
       const stem = ((ys % 5) * 2 + 2 + mi) % 10;
       const branch = (2 + mi) % 12;
       out.push({ mi, stem, branch, han: E.STEMS[stem] + E.BRANCHES[branch],
-        labelText: mi === 11 ? '2027년 1월' : `${((mi + 2 - 1) % 12) + 1}월`,
+        labelText: mi === 11 ? `${year + 1}년 1월` : `${((mi + 2 - 1) % 12) + 1}월`,
         rel: E.relationName(branch, s.pillars.day.branch),
         god: E.tenGod(s.dayStem, E.BRANCH_MAIN[branch]),
         group: groupOf(s.dayStem, E.BRANCH_MAIN[branch]),
+        stemGroup: groupOf(s.dayStem, stem),
         godStem: E.tenGod(s.dayStem, stem) });
     }
     return out;
@@ -4450,6 +4493,12 @@ const C8 = (() => {
   const J = (w, a, b) => hasJong(w) ? a : b;
   const EW = { '목': '나무', '화': '불', '토': '흙', '금': '쇠', '수': '물' };
   const SHORT = { 비겁: '나·동료', 식상: '재주·표현', 재성: '돈·성과', 관성: '책임·이름', 인성: '배움·도움' };
+
+  /* 유년(세운) 읽기 — '그룹'이 아니라 정확한 십성으로
+     2026 병오(丙午)와 2027 정미(丁未)는 천간이 둘 다 불(丙·丁)이라 그룹으로만 보면
+     누구에게나 같은 글자가 된다. 그래서 천간·지지의 십성과 짜임을 함께 남긴다. */
+  const yearGod = yy => `${yy.stemGod}·${yy.branchGod}`;
+  const yearTitle = yy => `${yy.year}년(${yy.ko}년)`;
 
   /* 열 가지 운세 — 무엇을 보는지, 옛 책은 뭐라고 했는지 */
   const TM = {
@@ -4539,9 +4588,7 @@ const C8 = (() => {
     const best = five.slice().sort((x, y) => y.score - x.score)[0];
     const y26 = a.seun[0], y27 = a.seun[1];
     const why = worst.rel ? `생활의 자리와 ${relEasy(worst.rel)}가 겹쳐요` : `${G(worst.group)}이 크게 들어와요`;
-    const twoYears = y26.group === y27.group
-      ? `${y26.year}년과 ${y27.year}년엔 둘 다 <b>${G(y26.group)}</b>이 들어와요.`
-      : `${y26.year}년엔 <b>${G(y26.group)}</b>, ${y27.year}년엔 <b>${G(y27.group)}</b>이 들어와요.`;
+    const twoYears = `${yearTitle(y26)}엔 <b>${yearGod(y26)}</b> 기운이, ${yearTitle(y27)}엔 <b>${yearGod(y27)}</b> 기운이 들어와요.`;
     return {
       head: worst.year <= y26.year ? `올해(${worst.year})가 가장 조심할 때예요` : `${worst.year}년이 가장 조심할 때예요`,
       text: `${twoYears} 그중 <b>${best.year}년</b>에 문이 크게 열리고, <b>${worst.year}년</b>엔 ${why}. 그 사이에 꼭 지켜야 할 한 가지가 있어요.`,
@@ -4747,7 +4794,7 @@ const C8 = (() => {
       biz: `판의 그릇은 <b>${sc.score}점</b>. ${a.gk.line} — 혼자 벌이기보다 나를 받쳐 줄 사람을 곁에 두세요.`,
       gunghap: partner ? `두 사람의 온도는 <b>${E.gunghap(a.s, partner).score}점</b>. ${E.gunghap(a.s, partner).band} — 점수보다 서로의 빈 곳을 채우는 법이 오래 갑니다.` : '궁합은 상대의 사주를 겹쳐야 나옵니다.',
       career: `직장의 그릇은 <b>${sc.score}점</b>. ${a.gk.line} — ${CAREER_BY_GROUP[a.ts.top]} 쪽에서 이름이 남아요.`,
-      yearflow: `2026년의 문은 <b>${sc.score}점</b>. ${a.seun[0].badge === 'g' ? '밀어도 되는 해예요. 단, 한 번에 하나만.' : '쉬어 가며 지키는 해예요. 새로 벌이면 손해가 커요.'}`,
+      yearflow: `2026년(${a.seun[0].ko}년)의 문은 <b>${sc.score}점</b> · ${a.seun[0].stemGod}·${a.seun[0].branchGod}. 2027년(${a.seun[1].ko}년)은 ${a.seun[1].stemGod}·${a.seun[1].branchGod} — ${a.seun[0].badge === 'g' ? '2026년에 밀고 2027년에 거두는 흐름이에요.' : '2026년은 지키고 2027년에 다시 보는 흐름이에요.'}`,
       people: `귀인의 자리는 <b>${sc.score}점</b>. ${a.ts.groups['인성'] >= 2 ? '도움을 받는 자리가 살아 있어요.' : '내가 먼저 고마움을 말할 때 귀인이 붙어요.'}`,
       estate: `문서의 손은 <b>${sc.score}점</b>. ${a.ts.groups['인성'] >= 2 ? '계약서를 쥐는 힘이 든든해요.' : '서류를 한 번 더 보는 습관이 집 한 채를 지켜요.'}`
     }[key];
@@ -4784,11 +4831,14 @@ const C8 = (() => {
     [2026, 2027].forEach(yr => {
       const yy = a.seun[yr - 2026];
       const mt = D.monthRows(s, yr);
-      const favor = mt.filter(m => m.group === meta.fav && !['충', '형', '파'].includes(m.rel)).slice(0, 2);
-      const caution = mt.filter(m => ['충', '형'].includes(m.rel)).slice(0, 2);
+      /* 달의 천간·지지를 함께 점수화한다 — 지지는 해마다 같으므로 천간까지 봐야 두 해가 갈린다 */
+      const ranked = mt.map(m => ({ m, v: (m.stemGroup === meta.fav ? 3 : 0) + (m.group === meta.fav ? 2 : 0)
+        - (['충', '형'].includes(m.rel) ? 2 : 0) })).sort((x, y2) => y2.v - x.v);
+      const favor = ranked.filter(x => x.v > 0).slice(0, 2).map(x => x.m).sort((p1, p2) => p1.mi - p2.mi);
+      const caution = ranked.filter(x => x.v <= 0).slice(0, 2).map(x => x.m).sort((p1, p2) => p1.mi - p2.mi);
       const months = (favor.length ? `<b>${favor.map(m => m.labelText).join('·')}</b>에 문이 열려요` : '뚜렷하게 열리는 달은 적어요')
         + (caution.length ? `<br><span class="mini-warn">힘 빼기 ${caution.map(m => m.labelText).join('·')}</span>` : '');
-      rows.push({ c: [`${yr}`, SHORT[yy.group], months], badge: yy.badge });
+      rows.push({ c: [`${yr}<span class="cell-sub">${yy.ko}</span>`, `${yearGod(yy)}<span class="cell-sub">${SHORT[yy.group]}</span>`, months], badge: yy.badge });
     });
     blocks.push({ t: 'tbl', label: '언제가 좋을까 — 2026 · 2027', head: ['해', '기운', '핵심 달'],
       rows, note: '🟢 밀어도 되는 해 · 🟡 천천히 가는 해 · 🔴 지키는 해' });
@@ -4959,8 +5009,8 @@ const C8 = (() => {
     push('07', '앞으로 5년, 크게 바뀌는 해', '앞으로 5년, 뭐가 바뀔까?', [
       { t: 'sum', label: '핵심 한 줄', text: `가장 크게 바뀌는 해는 <b>${turn.year}년</b>이에요 — ${turn.rel ? `생활의 자리와 ${relEasy(turn.rel)}가 겹쳐` : `${G(turn.group)}이 크게 들어와`} 삶의 판이 한 번 바뀝니다.` },
       { t: 'story', label: '해마다 이렇게', paras: [
-        `2026년은 ${G(yrs[0].group)}의 해예요. ${MONTH_WORD[yrs[0].group]}이라 ${yrs[0].badge === 'g' ? '밀어도 됩니다. 새 일을 시작하기에 좋아요.' : '지키는 쪽이 이깁니다. 새로 벌이면 손해가 커요.'}`,
-        `2027년은 ${G(yrs[1].group)}, 2028년은 ${G(yrs[2].group)}이 들어옵니다. ${yrs[1].badge === 'g' && yrs[2].badge === 'g' ? '두 해가 연달아 좋은 것은 드문 일이에요. 미루지 마세요.' : '좋은 해와 지키는 해가 번갈아 오니, 좋은 해에 크게 하고 지키는 해에 정리하세요.'}`,
+        `2026년(${yrs[0].ko}년)은 하늘 ${yrs[0].stemGod}·땅 ${yrs[0].branchGod} — ${G(yrs[0].group)}의 해예요. ${MONTH_WORD[yrs[0].group]}이라 ${yrs[0].badge === 'g' ? '밀어도 됩니다. 새 일을 시작하기에 좋아요.' : '지키는 쪽이 이깁니다. 새로 벌이면 손해가 커요.'}`,
+        `2027년(${yrs[1].ko}년)은 ${yrs[1].stemGod}·${yrs[1].branchGod}, 2028년(${yrs[2].ko}년)은 ${yrs[2].stemGod}·${yrs[2].branchGod}이 들어옵니다. ${yrs[1].badge === 'g' && yrs[2].badge === 'g' ? '두 해가 연달아 좋은 것은 드문 일이에요. 미루지 마세요.' : '좋은 해와 지키는 해가 번갈아 오니, 좋은 해에 크게 하고 지키는 해에 정리하세요.'}`,
         `${turn.year}년이 바뀌는 해인 이유는 ${turn.rel ? `생활의 자리와 ${relEasy(turn.rel)}가 걸려서예요. ${D.REL8[turn.rel].life}` : `이 사주에 ${G(turn.group)}이 크게 들어와 ${turn.group === y.yong.group ? '오래 미뤄 온 일이 풀립니다' : '숙제가 한 번 크게 드러납니다'}.`}`
       ] },
       { t: 'cards', label: '2026~2030 연도별', items: five.map(yy => ({
@@ -4983,7 +5033,7 @@ const C8 = (() => {
         '10년을 한 번에 보지 말고, 해마다 밀 해와 쉴 해를 나눠 보세요. 아래 표가 그 지도입니다.'
       ] },
       { t: 'tbl', label: '2026~2035 연도별', head: ['해', '기운', '꼭 챙길 것'], rows: yrs.map(yy => ({
-        c: [`${yy.year}`, `${SHORT[yy.group]}<span class="cell-sub">${relEasy(yy.rel)}</span>`, keepShort(yy)],
+        c: [`${yy.year}<span class="cell-sub">${yy.ko}</span>`, `${yearGod(yy)}<span class="cell-sub">${SHORT[yy.group]}${yy.rel ? ' · ' + relEasy(yy.rel) : ''}</span>`, keepShort(yy)],
         badge: yy.badge
       })), note: '🟢 밀어도 되는 해 · 🟡 천천히 가는 해 · 🔴 지키는 해' },
       { t: 'act', label: '올해의 세 줄', items: [
@@ -5037,19 +5087,23 @@ const C8 = (() => {
     /* 11 */
     const y26 = yrs[0], y27 = yrs[1];
     push('11', '2026년 · 2027년 자세히', '올해와 내년은 어떨까?', [
-      { t: 'sum', label: '핵심 한 줄', text: `2026년은 <b>${G(y26.group)}</b>, 2027년은 <b>${G(y27.group)}</b>의 해예요. ${y26.badge === 'g' ? '2026년에 밀고' : '2026년에 지키고'} ${y27.badge === 'g' ? '2027년에 거두세요.' : '2027년에 정리하세요.'}` },
+      { t: 'sum', label: '핵심 한 줄', text: `2026년(${y26.ko}년)은 <b>${yearGod(y26)}</b>, 2027년(${y27.ko}년)은 <b>${yearGod(y27)}</b> 기운의 해예요. ${y26.badge === 'g' ? '2026년에 밀고' : '2026년에 지키고'} ${y27.badge === 'g' ? '2027년에 거두세요.' : '2027년에 정리하세요.'}` },
       { t: 'story', label: '2026년', paras: [
-        `2026년은 <b>${G(y26.group)}</b>이 들어오는 해예요. ${D.SIP8[y26.group].klass}`,
+        `2026년은 <b>${y26.ko}</b>년 — 하늘에서 <b>${y26.stemGod}</b>, 땅에서 <b>${y26.branchGod}</b>이 들어와요. 해의 짜임은 <b>${y26.elPair}</b>이고, 큰 결은 <b>${G(y26.group)}</b>입니다. ${D.SIP8[y26.group].klass}`,
         `${y26.rel ? `이 해의 기운이 생활의 자리와 <b>${relEasy(y26.rel)}</b>로 얽힙니다. ${D.REL8[y26.rel].life}` : '생활의 자리와 직접 부딪히지 않아 큰 흔들림 없이 흐릅니다.'} 그래서 2026년은 ${y26.group === y.yong.group ? '오래 미뤄 온 일을 시작하기에 가장 좋은 해' : '새로 벌이기보다 하던 일을 단단히 하는 해'}입니다.`
       ] },
       { t: 'tbl', label: '2026 · 2027 달별 지도', head: ['해', '기운', '밀 달', '쉬는 달'], rows: [y26, y27].map(yy => {
         const mt = D.monthRows(s, yy.year);
-        const good = mt.filter(m => m.group === y.yong.group).slice(0, 3).map(m => m.labelText);
-        const bad = mt.filter(m => ['충', '형'].includes(m.rel)).slice(0, 3).map(m => m.labelText);
-        return { c: [`${yy.year}`, SHORT[yy.group], good.join('·') || '뚜렷하지 않음', bad.join('·') || '없음'], badge: yy.badge };
+        const ranked = mt.map(m => ({ m, v: (m.stemGroup === y.yong.group ? 3 : 0) + (m.group === y.yong.group ? 2 : 0)
+          - (m.stemGroup === y.gi.group ? 3 : 0) - (m.group === y.gi.group ? 2 : 0)
+          - (['충', '형'].includes(m.rel) ? 2 : 0) })).sort((x, y2) => y2.v - x.v);
+        const good = ranked.filter(x => x.v > 0).slice(0, 2).map(x => x.m).sort((p1, p2) => p1.mi - p2.mi).map(m => m.labelText);
+        const bad = ranked.filter(x => x.v < 0).slice(0, 2).map(x => x.m).sort((p1, p2) => p1.mi - p2.mi).map(m => m.labelText);
+        const compact = arr => arr.join('·').replace(/월·/g, '·');
+        return { c: [`${yy.year}<span class="cell-sub">${yy.ko}</span>`, `${yearGod(yy)}<span class="cell-sub">${yy.elPair}</span>`, compact(good) || '뚜렷하지 않음', compact(bad) || '없음'], badge: yy.badge };
       }) },
       { t: 'story', label: '2027년', paras: [
-        `2027년은 <b>${G(y27.group)}</b>의 해예요. ${D.SIP8[y27.group].modern}`,
+        `2027년은 <b>${y27.ko}</b>년 — 하늘에서 <b>${y27.stemGod}</b>, 땅에서 <b>${y27.branchGod}</b>이 들어와요. 해의 짜임은 <b>${y27.elPair}</b>, 큰 결은 <b>${G(y27.group)}</b>입니다.${y26.group === y27.group ? ` 2026년과 그릇은 같지만, ${y26.stemGod}에서 ${y27.stemGod}으로 · ${y26.branchGod}에서 ${y27.branchGod}으로 결이 바뀝니다.` : ''} ${D.SIP8[y27.group].modern}`,
         `${y27.rel ? `생활의 자리와 ${relEasy(y27.rel)} — ${D.REL8[y27.rel].warn}` : '생활의 자리와 부딪히지 않아 안정적입니다.'} 이 해에는 ${y27.badge === 'g' ? '2026년에 시작한 것을 거두세요.' : '수확보다 정리에 힘을 쓰세요.'}`
       ] },
       { t: 'act', label: '두 해에 꼭 할 것', items: [
@@ -5201,7 +5255,8 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     mode: 'theme', focus: 'wealth', lens: 'yeonhae', partner: null,
     purchases: {}, pass: false, pkgSlots: 0,
     pendingProduct: 'single', depositor: '', visitorId: null,
-    gender: '남', cal: 'solar', homeCat: 'all'
+    gender: '남', cal: 'solar', homeCat: 'all',
+    entryKey: null, entered: false
   };
   let adminUnlocked = false;
 
@@ -5233,6 +5288,43 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
   ];
   const ALL_ITEM = { key: 'all', icon: '📜', name: '10종 전체 + 15장', han: '', q: '앞으로 내 인생에 무슨 일이 생길까?', sub: '열 가지 운세 전부 + 90세까지의 15장 지도' };
   const EMPTY_FALLBACK = { icon: '🔮', name: '사주', han: '命' };
+
+  /* ── v11 · ?theme= 링크 키 매핑 ──────────────────────────
+     쇼츠·스레드 링크에 붙이는 영문 키(짧은 쪽)와 앱 안의 키, 한글 이름을 모두 같은 주제로 모은다. */
+  const THEME_ALIAS = {
+    wealth: 'wealth', money: 'wealth', 재물운: 'wealth', 재물: 'wealth', 돈: 'wealth',
+    love: 'love', 연애운: 'love', 연애: 'love', 사랑: 'love',
+    compat: 'gunghap', gunghap: 'gunghap', 궁합: 'gunghap', 궁합운: 'gunghap',
+    career: 'career', 직장운: 'career', 직장: 'career', 직업운: 'career',
+    business: 'biz', biz: 'biz', 사업운: 'biz', 사업: 'biz',
+    health: 'health', 건강운: 'health', 건강: 'health',
+    children: 'child', child: 'child', 자녀운: 'child', 자녀: 'child', 자식운: 'child',
+    newyear: 'yearflow', yearflow: 'yearflow', 신년운세: 'yearflow', 신년: 'yearflow', 신년운: 'yearflow', 올해운세: 'yearflow',
+    noble: 'people', people: 'people', 귀인운: 'people', 귀인: 'people',
+    realestate: 'estate', estate: 'estate', 부동산운: 'estate', 부동산: 'estate',
+    all: 'all', 전체: 'all', 전부: 'all'
+  };
+  /* 공유·링크에 쓰는 정식 키 */
+  const THEME_SHARE_KEY = { wealth: 'wealth', love: 'love', gunghap: 'compat', career: 'career', biz: 'business',
+    health: 'health', child: 'children', yearflow: 'newyear', people: 'noble', estate: 'realestate', all: 'all' };
+  const LIVE_URL = 'https://jdl840-hub.github.io/cheonmyeongrok/';
+  function normTheme(v) {
+    if (v === null || v === undefined) return null;
+    const raw = String(v).trim();
+    if (!raw) return null;
+    return THEME_ALIAS[raw.toLowerCase()] || THEME_ALIAS[raw] || null;
+  }
+  function themeFromUrl() {
+    try { return normTheme(new URLSearchParams(location.search).get('theme')); } catch (e) { return null; }
+  }
+  function syncThemeUrl(k) {
+    try {
+      const u = new URL(location.href);
+      if (k) u.searchParams.set('theme', THEME_SHARE_KEY[k] || k);
+      else u.searchParams.delete('theme');
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
+  }
 
   /* ── 분야별 전담 도사 ──────────────────────────────────── */
   const CHAR_IMG = window.CHAR_IMG || {};
@@ -5312,6 +5404,8 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
   };
   const GRP_SHORT = { 비겁: '나·동료', 식상: '재주·표현', 재성: '돈·성과', 관성: '책임·이름', 인성: '배움·도움' };
   const BADGE_KO = b => b === 'g' ? '밀어도 좋은 해' : b === 'r' ? '힘 빼고 지키는 해' : '천천히 가는 해';
+  const REL_KO = { 합: '붙는 자리', 충: '부딪히는 자리', 형: '긁히는 자리', 파: '갈라서는 자리', 해: '서운한 자리' };
+  const yearGod = yy => `${yy.stemGod}·${yy.branchGod}`;
   const BADGE_EMOJI = b => b === 'g' ? '🟢' : b === 'r' ? '🔴' : '🟡';
   const calLabel = c => c === 'solar' ? '양력' : c === 'lunarLeap' ? '음력(윤달)' : '음력';
 
@@ -5339,8 +5433,10 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     const isAll = item.key === 'all';
     const t = isAll ? ALL_ITEM : Con.THEMES[item.key];
     const c = charOf(item.key);
-    const badge = isAll ? '<span class="tc-badge">★ 인기 추천</span>' : '<span class="tc-free">무료</span>';
-    return `<button type="button" class="tcard${isAll ? ' all' : ''}${compact ? ' sm' : ''}" data-k="${item.key}">
+    const picked = !!state.entered && (isAll ? state.mode === 'all' : (state.mode === 'theme' && state.focus === item.key));
+    const badge = picked ? '<span class="tc-free">✓ 선택됨</span>'
+      : isAll ? '<span class="tc-badge">★ 인기 추천</span>' : '<span class="tc-free">무료</span>';
+    return `<button type="button" class="tcard${isAll ? ' all' : ''}${compact ? ' sm' : ''}${picked ? ' sel' : ''}" data-k="${item.key}"${picked ? ' aria-current="true"' : ''}>
       <span class="tc-body">
         <span class="tc-top"><span class="tc-name">${t.name}</span>${t.han ? `<span class="tc-han">${t.han}</span>` : ''}${badge}</span>
         <span class="tc-q">${item.q}</span>
@@ -5384,6 +5480,8 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     track('select_theme', { theme: k });
     if (k === 'all') { state.mode = 'all'; }
     else { state.mode = 'theme'; state.focus = k; }
+    state.entered = true;
+    syncThemeUrl(k);
     if (state.mode === 'theme') { store.themeViews = store.themeViews || {}; store.themeViews[k] = (store.themeViews[k] || 0) + 1; saveStore(); }
     const p = loadProfile();
     if (p) runWith(p); else { resetForm({ quiet: true }); openInput(); }
@@ -5421,6 +5519,19 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     const c = currentCard();
     const badge = $('#picked-badge');
     if (badge) badge.innerHTML = `<span class="pb-k">선택한 풀이</span><span class="pb-v">${c.icon} ${c.name}</span><span class="pb-q">${c.q || ''}</span>`;
+    const entry = $('#entry-note');
+    if (entry) {
+      const fromLink = !!state.entryKey && ((state.mode === 'all' && state.entryKey === 'all') || (state.mode === 'theme' && state.focus === state.entryKey));
+      if (fromLink) {
+        entry.hidden = false;
+        const label = state.mode === 'all' ? '10종 전체' : c.name;
+        entry.innerHTML = `<span class="en-ico" aria-hidden="true">${c.icon}</span>
+          <span class="en-tx"><b>선택하신 [${label}] 무료 풀이가 바로 준비됐어요</b>
+          <em>이름과 생년월일만 넣으면 바로 볼 수 있어요 · 결제 없이</em></span>`;
+      } else {
+        entry.hidden = true; entry.innerHTML = ''; entry.classList.remove('pulse');
+      }
+    }
     const sub = $('#f-submit-sub');
     if (sub) sub.textContent = state.mode === 'all' ? '인생지도 기본 풀이' : `${c.name} 기본 풀이`;
     const psub = $('#btn-paid-sub');
@@ -5711,14 +5822,83 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     </section>`;
   }
 
-  /* ── 무료 맛보기 ────────────────────────────────────────── */
-  function yearHint(a) {
-    const y1 = a.seun[0], y2 = a.seun[1];
-    const GN = y => GRP_SHORT[y] || y;
-    if (y1.group === y2.group) {
-      return `${y1.year}~${y2.year}년은 나란히 <b>${GN(y1.group)}</b> 기운이 들어와요. ${y1.badge === y2.badge ? `두 해 모두 ${BADGE_KO(y1.badge)}입니다.` : `${y1.year}년은 ${BADGE_KO(y1.badge)}, ${y2.year}년은 ${BADGE_KO(y2.badge)}예요.`}`;
+  /* ── 무료 맛보기 · 2026 ~ 2027 핵심 힌트 ─────────────────────
+     v11 수정: 예전에는 두 해의 '십성 그룹'만 비교했다. 병오년(丙午)과 정미년(丁未)은
+     천간이 둘 다 불(丙·丁)이라 그룹이 늘 같아서, 누구에게나 2026·2027 힌트가
+     “나란히 ○○ 기운”으로 똑같이 나왔다. 이제는 천간·지지의 정확한 십성과
+     일지 관계까지 넣어 두 해를 각각 다르게 읽는다. */
+  function yearHint(a, key) {
+    const meta = (C8.TM && C8.TM[key]) || {};
+    const one = yy => {
+      if (!yy) return '';
+      const fav = !!meta.fav && (yy.group === meta.fav || yy.bgGroup === meta.fav);
+      const rel = yy.rel ? ` · 일지와 ${REL_KO[yy.rel] || yy.rel}` : '';
+      return `<b>${yy.year}년(${yy.ko}년)</b>은 하늘 <b>${yy.stemGod}</b>·땅 <b>${yy.branchGod}</b>${rel} — ${BADGE_KO(yy.badge)}${fav ? ', 이 분야 문이 열려요' : ''}`;
+    };
+    return [one(a.seun[0]), one(a.seun[1])].filter(Boolean).join('<br>');
+  }
+
+  /* ── v11 · 결과 요약 공유 ───────────────────────────────── */
+  function shareKey() { return state.mode === 'all' ? 'all' : state.focus; }
+  function shareUrl(key) {
+    const k = key || shareKey();
+    return `${LIVE_URL}?theme=${THEME_SHARE_KEY[k] || k}`;
+  }
+  function shareSummary(key) {
+    const k = key || shareKey();
+    const a = state.analysis;
+    const t = k === 'all' ? ALL_ITEM : (Con.THEMES[k] || EMPTY_FALLBACK);
+    const sc = (k !== 'all' && a) ? C8.scoreOf(a, k, partner()) : null;
+    const head = k === 'all'
+      ? '열 가지 운세 + 90세까지 15장 인생지도'
+      : `${t.name} ${sc.score}점 · ${sc.band}`;
+    const line = k === 'all'
+      ? '한 분야만 골라 봐도 무료'
+      : (C8.keyword(a, k, sc, partner()) || (C8.TM[k] || {}).q || '');
+    return `🔮 천명록 — 내 사주 미리보기\n${head}\n${line}\n생년월일만 넣으면 10초, 결제 없이 무료로 볼 수 있어요.\n${shareUrl(k)}`;
+  }
+  function copyShare(text, btn) {
+    writeClipboard(text).then(ok => {
+      if (!ok) { toast('복사가 안 되면 결과를 길게 눌러 직접 복사해 주세요.', 3200); return; }
+      toast('복사되었습니다! 카카오톡 등에 붙여넣어 공유해 보세요', 3400);
+      if (btn) {
+        const em = btn.querySelector('.sb-tx em');
+        if (em) {
+          if (!em.dataset.label) em.dataset.label = em.innerHTML;
+          em.textContent = '복사 완료 ✓ — 카카오톡 등에 붙여넣어 보세요';
+        }
+        btn.classList.add('done');
+        setTimeout(() => {
+          btn.classList.remove('done');
+          if (em && em.dataset.label) em.innerHTML = em.dataset.label;
+        }, 3000);
+      }
+    });
+  }
+  function shareResult(key, btn) {
+    const k = key || shareKey();
+    const url = shareUrl(k);
+    const text = shareSummary(k);
+    track('share_result', { theme: k, method: (navigator.share ? 'native' : 'clipboard') });
+    if (navigator.share) {
+      const body = text.replace('\n' + url, '');
+      navigator.share({ title: '천명록 — 내 사주 미리보기', text: body, url })
+        .catch(err => { if (err && err.name === 'AbortError') return; copyShare(text, btn); });
+      return;
     }
-    return `${y1.year}년은 <b>${GN(y1.group)}</b> 기운의 해 — ${BADGE_KO(y1.badge)}, ${y2.year}년은 <b>${GN(y2.group)}</b> 기운의 해 — ${BADGE_KO(y2.badge)}예요.`;
+    copyShare(text, btn);
+  }
+  function shareCardHTML(where) {
+    const k = shareKey();
+    const t = k === 'all' ? ALL_ITEM : (Con.THEMES[k] || EMPTY_FALLBACK);
+    return `<section class="share-box" data-share-where="${where}">
+      <button class="share-btn" type="button" data-share-go="${k}" aria-label="내 사주 결과 친구에게 공유하기">
+        <span class="sb-tx"><b>📤 내 사주 결과 친구에게 공유하기</b>
+          <em>${t.icon} ${t.name} · 요약 문구와 링크가 함께 복사돼요</em></span>
+        <span class="sb-go" aria-hidden="true">›</span>
+      </button>
+      <p class="share-fine">이름·생년월일은 담기지 않아요. 링크를 받은 친구도 자기 사주를 무료로 볼 수 있어요.</p>
+    </section>`;
   }
   function partner() { return state.partner ? state.partner.saju : null; }
   function partnerAskHTML() {
@@ -5799,8 +5979,8 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
       </div>
       <div class="free-p">${lines.map(l => `<p>${l}</p>`).join('')}</div>
       <div class="free-hint">
-        <span class="fh-k">2026 ~ 2027 핵심 힌트</span>
-        <p>${yearHint(a)}</p>
+        <span class="fh-k">2026 · 2027 핵심 힌트</span>
+        <p>${yearHint(a, key)}</p>
       </div>
     </article>`;
   }
@@ -5849,6 +6029,12 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
       <div class="all-free-h"><span>5대 고전 5개 탭</span><em>미리보기</em></div>
       ${lensFreeHTML(a)}
     </div>
+    <article class="free-card">
+      <div class="free-hint" style="margin-top:0">
+        <span class="fh-k">2026 · 2027 핵심 힌트</span>
+        <p>${yearHint(a, '')}</p>
+      </div>
+    </article>
     ${tenOverviewHTML(a)}`;
   }
 
@@ -5912,11 +6098,15 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
   function yearTableHTML(a, key) {
     const meta = C8.TM[key] || {};
     const yrs = a.seun.slice(0, 5);
-    const note = yy => yy.group === meta.fav ? '문이 열리는 해' : (['충', '형'].includes(yy.rel) ? '지키는 해' : '쌓는 해');
-    const rows = yrs.map(yy => ({ c: [`${yy.year}년`, GRP_SHORT[yy.group] || yy.group, note(yy)], badge: yy.badge }));
+    const note = yy => {
+      const fav = yy.group === meta.fav || yy.bgGroup === meta.fav;
+      const base = fav ? '문이 열리는 해' : (['충', '형'].includes(yy.rel) ? '지키는 해' : yy.rel === '합' ? '붙는 해' : '쌓는 해');
+      return yy.rel ? `${base}<span class="cell-sub">${REL_KO[yy.rel] || yy.rel}</span>` : base;
+    };
+    const rows = yrs.map(yy => ({ c: [`${yy.year}년<span class="cell-sub">${yy.ko}</span>`, `${yearGod(yy)}<span class="cell-sub">${GRP_SHORT[yy.group] || yy.group} · ${yy.elPair}</span>`, note(yy)], badge: yy.badge }));
     return `<div class="paper paid-years">
       <div class="py-h"><span>연도별 시기표</span><em>2026 ~ 2030</em></div>
-      ${tableHTML({ label: '', head: ['해', '들어오는 기운', '이 분야에 어떤 해'], rows, note: '🟢 밀어도 되는 해 · 🟡 천천히 가는 해 · 🔴 지키는 해' })}
+      ${tableHTML({ label: '', head: ['해', '기운', '이 분야 흐름'], rows, note: '🟢 밀어도 되는 해 · 🟡 천천히 가는 해 · 🔴 지키는 해' })}
     </div>`;
   }
   function themePaidHTML(a) {
@@ -6116,6 +6306,8 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
   function openTheme(k, scroll) {
     state.mode = k === 'all' ? 'all' : 'theme';
     if (k !== 'all') { state.focus = k; store.themeViews = store.themeViews || {}; store.themeViews[k] = (store.themeViews[k] || 0) + 1; saveStore(); }
+    state.entered = true;
+    syncThemeUrl(k);
     renderResult();
     if (scroll) sfxScrollTop();
   }
@@ -6132,10 +6324,14 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     body += '<div class="report"><div class="book-seam"></div>';
     body += '<div class="sec-div"><i></i><span>오늘의 무료 풀이</span><i></i></div>';
     body += inAll ? allFreeHTML(a) : themeFreeHTML(a);
+    /* v11 · 무료 풀이 바로 아래에서도 공유할 수 있게 (통합 결제 카드 위) */
+    body += shareCardHTML('free');
     if (unlocked) {
       body += '<div class="sec-div"><i></i><span>열린 세부 풀이</span><i></i></div>';
       body += inAll ? allPaidHTML(a) : themePaidHTML(a);
       if (state.pass && !inAll) body += deepHTML(a) + allThemesHTML(a);
+      /* v11 · 유료 풀이 하단에도 한 번 더 */
+      body += shareCardHTML('paid');
     } else {
       body += unifiedPayHTML();
     }
@@ -6184,6 +6380,7 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     $$('[data-pick]').forEach(b => b.onclick = () => openPickSheet('pkg'));
     const po = $('#btn-partner-open'); if (po) po.onclick = openPartnerSheet;
     const pe = $('#btn-partner-edit'); if (pe) pe.onclick = openPartnerSheet;
+    $$('[data-share-go]').forEach(b => b.onclick = () => shareResult(b.dataset.shareGo, b));
   }
 
   /* ── 궁합 상대방 ────────────────────────────────────────── */
@@ -6788,6 +6985,15 @@ window.CHAR_IMG = {"yeonhal": "data:image/webp;base64,UklGRrIaAwBXRUJQVlA4WAoAAA
     $('#btn-partner-step2').onclick = openPartnerSheet;
     const paidIn = $('#btn-paid-input'); if (paidIn) paidIn.onclick = onPaidFromInput;
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePaywall(); closeCodeSheet(); closeOptSheet(); closePickSheet(); closePartnerSheet(); closePinGate(); } });
+    /* v11 · ?theme=noble 처럼 링크로 들어오면 그 주제를 바로 선택하고 입력 폼을 최상단에 보여 준다 */
+    const deep = themeFromUrl();
+    if (deep) {
+      state.entryKey = deep;
+      track('theme_entry', { theme: deep });
+      startTheme(deep);
+      const entry = $('#entry-note');
+      if (entry && !entry.hidden) setTimeout(() => entry.classList.add('pulse'), 240);
+    }
   }
   let booted = false;
   function bootOnce() { if (booted) return; booted = true; boot(); }
